@@ -5,9 +5,7 @@ date: 2021-09-13 21:55 +0200
 comments: true
 tags:
 - android
-- arrowos
 - custom-roms
-- gcam
 ---
 I was an avid user of custom ROMs for my Android phones when vendors used to stop providing updates or included too much bloat with their releases.  However that stopped when I got a Moto X4 which was for me the right balance and it performed well.
 

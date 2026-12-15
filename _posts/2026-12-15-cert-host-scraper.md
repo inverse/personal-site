@@ -7,7 +7,6 @@ tags:
 - python
 - security
 - certificates
-- cli
 ---
 Every publicly trusted TLS certificate gets logged in certificate transparency (CT) logs, and anyone can search them. That's great for auditing, but it also means every subdomain that ever got a certificate is out there in public, including the staging box and the admin panel someone forgot about. I wanted a quick way to pull that list for a keyword and see which hosts are still alive, so I wrote [cert-host-scraper][0].
 

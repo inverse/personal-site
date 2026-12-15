@@ -4,7 +4,7 @@ title: Reset EMQX admin password
 date: 2026-09-20
 comments: true
 tags:
-- emqx
+- mqtt
 - recovery
 - home-assistant
 ---
