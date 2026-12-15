@@ -5,48 +5,39 @@
 @use "variables" as *;
 
 h1, h2, h3, h4, h5, h6 {
-  margin-bottom: .5rem;
-  font-weight: 600;
+  margin: 2rem 0 .5rem;
+  font-weight: 700;
   line-height: 1.25;
-  color: $heading-title;
-  text-rendering: optimizeLegibility;
+  letter-spacing: -.01em;
+  color: var(--heading);
+  text-wrap: balance;
 }
 
-h1 {
-  font-size: 1.75rem;
-}
-
-h2 {
-  margin-top: 1rem;
-  font-size: 1.4rem;
-}
-
-h3 {
-  margin-top: 1.25rem;
-  font-size: 1.15rem;
-}
-
-h4, h5, h6 {
-  margin-top: 1rem;
-  font-size: 1.05rem;
-}
+h1 { font-size: 1.9rem; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.2rem; }
+h4, h5, h6 { font-size: 1.05rem; }
 
 p {
   margin-top: 0;
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
 }
 
 strong {
-  color: #303030;
+  font-weight: 650;
 }
 
 ul, ol, dl {
   margin-top: 0;
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+ul, ol {
+  padding-left: 1.5rem;
 }
 
 dt {
-  font-weight: bold;
+  font-weight: 650;
 }
 
 dd {
@@ -54,64 +45,45 @@ dd {
 }
 
 hr {
-  position: relative;
-  margin: 1.5rem 0;
+  margin: 2rem 0;
   border: 0;
-  border-top: 1px solid #eee;
-  border-bottom: 1px solid #fff;
+  border-top: 1px solid var(--border);
 }
 
 abbr {
   font-size: 85%;
-  font-weight: bold;
-  color: #555;
+  font-weight: 650;
   text-transform: uppercase;
 
   &[title] {
     cursor: help;
-    border-bottom: 1px dotted #e5e5e5;
+    text-decoration: underline dotted;
   }
 }
 
 blockquote {
-  padding: .5rem 1rem;
-  margin: .8rem 0;
-  color: #7a7a7a;
-  border-left: .25rem solid #e5e5e5;
+  margin: 1.25rem 0;
+  padding: .25rem 1.25rem;
+  color: var(--muted);
+  border-left: 3px solid var(--border);
 
   p:last-child {
     margin-bottom: 0;
   }
-
-  @media (min-width: 30em) {
-    padding-right: 5rem;
-    padding-left: 1.25rem;
-  }
 }
 
-
 // Markdown footnotes
-//
-// See the example content post for an example.
-
-// Footnote number within body text
 a[href^="#fn:"],
-// Back to footnote link
 a[href^="#fnref:"] {
   display: inline-block;
   margin-left: .1rem;
-  font-weight: bold;
+  font-weight: 650;
 }
 
-// List of footnotes
 .footnotes {
   margin-top: 2rem;
   font-size: 85%;
 }
-
-// Custom type
-//
-// Extend paragraphs with `.lead` for larger introductory text.
 
 .lead {
   font-size: 1.25rem;

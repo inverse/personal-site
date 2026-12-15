@@ -3,8 +3,6 @@
 // Each post is wrapped in `.post` and is used on default and post layouts. Each
 // page is wrapped in `.page` and is only used on the page layout.
 
-@use "variables" as *;
-
 .page,
 .post {
   margin: 1em 0;
@@ -14,76 +12,103 @@
   }
 }
 
-// Blog post or page title
 .page-title,
 .post-title,
 .post-title a {
-  color: $post-title;
+  color: var(--heading);
+  text-decoration: none;
 }
+
 .page-title,
 .post-title {
   margin-top: 0;
+  font-size: 2rem;
+}
+
+.post-title a:hover {
+  color: var(--accent);
+}
+
+// Post listing on the home page
+.posts .post {
+  margin: 0;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  .post-title {
+    font-size: 1.5rem;
+  }
 }
 
 .post-content {
-  padding-bottom: 0.5em;
+  padding-bottom: .5em;
 }
 
 .post-content .read-more {
-  display: inline-block;
-  margin-top: 0.25em;
+  font-weight: 600;
 }
 
-// Meta data line below post title
 .post-date {
   display: block;
-  margin-top: -.5rem;
-  margin-bottom: 1rem;
-  color: #9a9a9a;
+  margin-bottom: 1.25rem;
+  font-size: .85rem;
+  color: var(--muted);
 }
 
 .post-tags {
-  margin-bottom: 2rem;
+  margin: 1rem 0 2rem;
+
+  h1 {
+    margin: 0 0 .5rem;
+    font-size: .8rem;
+    font-weight: 650;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
 }
 
 .post-tag {
   display: inline-block;
-  padding: .5rem;
-  background: $gray-2;
-  margin: .5rem;
+  margin: 0 .4rem .4rem 0;
+  padding: .1rem .7rem;
+  font-size: .8rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
 }
-
 
 // Related posts
 .related {
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+  padding: 1.5rem 0;
   margin-bottom: 2rem;
-  border-top: 1px solid #eee;
-  border-bottom: 1px solid #eee;
+  border-top: 1px solid var(--border);
 }
 
 .related-posts {
   padding-left: 0;
   list-style: none;
 
-  h3 {
-    margin-top: 0;
-  }
-
   li {
-    small {
-      font-size: 75%;
-      color: #999;
+    margin-bottom: .5rem;
+
+    a {
+      text-decoration: none;
     }
 
-    a:hover {
-      color: #268bd2;
-      text-decoration: none;
-
-      small {
-        color: inherit;
-      }
+    small {
+      display: block;
+      font-size: .8rem;
+      color: var(--muted);
     }
   }
+}
+
+.related h3 {
+  margin-top: 0;
 }

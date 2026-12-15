@@ -77,7 +77,6 @@ _Note: only run this against domains you own or have permission to assess._
 ## Further Reading
 
 - [Certificate Transparency][3]
-- [crt.sh][1]
 
 [0]: https://github.com/inverse/cert-host-scraper
 [1]: https://crt.sh

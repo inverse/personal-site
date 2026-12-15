@@ -1,7 +1,6 @@
 // Code
 //
-// Inline and block-level code snippets. Includes tweaks to syntax highlighted
-// snippets from Pygments/Rouge and Gist embeds.
+// Inline and block-level code snippets, including Rouge highlighted blocks.
 
 @use "variables" as *;
 
@@ -11,17 +10,18 @@ pre {
 }
 
 code {
-  padding: .25em .5em;
+  padding: .15em .4em;
   font-size: 85%;
-  color: $code-color;
-  background-color: #f9f9f9;
-  border-radius: 3px;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
 }
 
 pre {
   margin-top: 0;
-  margin-bottom: 1rem;
-  white-space: pre-wrap;
+  margin-bottom: 1.25rem;
 }
 
 pre code {
@@ -29,16 +29,18 @@ pre code {
   font-size: 100%;
   color: inherit;
   background-color: transparent;
+  border: 0;
+  overflow-wrap: normal;
 }
 
-// Pygments via Jekyll
-.highlight {
-  padding: 1rem;
-  margin-bottom: 1rem;
+div.highlight {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
   font-size: .8rem;
-  line-height: 1.4;
-  background-color: #f9f9f9;
-  border-radius: .25rem;
+  line-height: 1.55;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: $radius;
 
   pre {
     margin-bottom: 0;
@@ -46,36 +48,10 @@ pre code {
   }
 
   .lineno {
-    display: inline-block; // Ensures the null space also isn't selectable
+    display: inline-block;
     padding-right: .75rem;
     padding-left: .25rem;
-    color: #999;
-    // Make sure numbers aren't selectable
-    -webkit-user-select: none;
-       -moz-user-select: none;
-            user-select: none;
+    color: var(--muted);
+    user-select: none;
   }
 }
-
-
-// Gist via GitHub Pages
-// .gist .gist-file {
-//   font-family: Menlo, Monaco, "Courier New", monospace !important;
-// }
-// .gist .markdown-body {
-//   padding: 15px;
-// }
-// .gist pre {
-//   padding: 0;
-//   background-color: transparent;
-// }
-// .gist .gist-file .gist-data {
-//   font-size: .8rem !important;
-//   line-height: 1.4;
-// }
-// .gist code {
-//   padding: 0;
-//   color: inherit;
-//   background-color: transparent;
-//   border-radius: 0;
-// }
