@@ -90,6 +90,10 @@ html.dark-mode body {
 }
 
 .dark-mode {
+  strong {
+    color: $dark-heading-title;
+  }
+
   .masthead-title {
     color: $dark-heading-title;
 
