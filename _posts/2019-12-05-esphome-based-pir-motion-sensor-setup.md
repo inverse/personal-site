@@ -6,6 +6,7 @@ tags:
 - home-automation
 - home-assistant
 - esp32
+- esphome
 date: 2019-12-05 21:49 +0100
 ---
 We have a couple [Hue Motion Sensors][0] in our apartment to provide some automation for lighting control which work great, albeit a bit expensive.

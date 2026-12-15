@@ -1,0 +1,63 @@
+---
+layout: page
+title: Search
+permalink: /search/
+---
+
+<form class="search" role="search" action="{{ site.baseurl }}/search/">
+  <input class="search-input" type="search" name="q" placeholder="Search posts" aria-label="Search posts" autocomplete="off" autofocus>
+</form>
+<p class="search-status" aria-live="polite"></p>
+<ul class="post-list" id="search-results"></ul>
+
+<script>
+  (async function () {
+    const form = document.querySelector('.search');
+    const input = form.elements.q;
+    const status = document.querySelector('.search-status');
+    const results = document.getElementById('search-results');
+    input.value = new URLSearchParams(location.search).get('q') || '';
+
+    let fuse;
+    try {
+      const [{ default: Fuse }, posts] = await Promise.all([
+        import('https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs'),
+        fetch('{{ "/search.json" | relative_url }}').then(function (r) { return r.json(); })
+      ]);
+      fuse = new Fuse(posts, {
+        useTokenSearch: true,
+        tokenMatch: 'all',
+        threshold: 0.3,
+        keys: [{ name: 'title', weight: 3 }, { name: 'tags', weight: 2 }, 'content']
+      });
+    } catch (e) {
+      status.textContent = 'Search failed to load.';
+      return;
+    }
+
+    function render() {
+      const q = input.value.trim();
+      const url = new URL(location);
+      if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+
+      const items = q ? fuse.search(q, { limit: 20 }) : [];
+      results.replaceChildren.apply(results, items.map(function (r) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        const date = document.createElement('small');
+        a.href = r.item.url;
+        a.textContent = r.item.title;
+        date.textContent = r.item.date;
+        a.append(date);
+        li.append(a);
+        return li;
+      }));
+      status.textContent = q && !items.length ? 'No posts found.' : '';
+    }
+
+    input.addEventListener('input', render);
+    form.addEventListener('submit', function (e) { e.preventDefault(); render(); });
+    render();
+  })();
+</script>

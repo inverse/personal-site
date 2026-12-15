@@ -5,8 +5,7 @@ date: 2023-08-27 20:58 +0200
 comments: true
 tags:
 - android
-- mitm
-- traffic
+- traffic-analysis
 ---
 It's been a while since I've had the need to intercept traffic from an Android when things were a lot less secure and you could just use a tool such as [Charles Proxy][0] as a proxy between your device.
 

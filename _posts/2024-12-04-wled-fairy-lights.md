@@ -5,9 +5,6 @@ date: 2024-12-04 21:13 +0100
 comments: true
 tags:
 - esp32
-- nodemcu
-- lights
-- wS2812b
 - wled
 ---
 The [WLED][0] project is something I have been meaning to use for a while but never got around to experimenting with until recently when I purchased some [WS2812B Fairy Lights][1] to decorate our living room with. The setup was easier than expected and the capabilities of this platform far exceeded my expectations.

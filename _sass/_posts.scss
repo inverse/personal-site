@@ -81,6 +81,12 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 999px;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
 }
 
 // Related posts
@@ -90,7 +96,7 @@
   border-top: 1px solid var(--border);
 }
 
-.related-posts {
+.post-list {
   padding-left: 0;
   list-style: none;
 

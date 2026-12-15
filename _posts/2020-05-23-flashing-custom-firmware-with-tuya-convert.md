@@ -6,6 +6,7 @@ comments: true
 tags:
 - home-automation
 - smart-plug
+- tasmota
 ---
 In a previous post titled [Flashing custom firmware on Gosund SP111 devices]({% post_url 2019-11-24-flashing-custom-firmware-on-a-gosund-sp111 %}) I wrote about how I achieved this by connecting the device to a serial connection.
 

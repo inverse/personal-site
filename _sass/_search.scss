@@ -1,0 +1,20 @@
+@use "variables" as *;
+
+.search-input {
+  width: 100%;
+  padding: .5rem .75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: $radius;
+
+  &:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+}
+
+.search-status {
+  color: var(--muted);
+}

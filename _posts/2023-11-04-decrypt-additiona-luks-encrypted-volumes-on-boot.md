@@ -6,7 +6,6 @@ comments: true
 tags:
 - linux
 - encryption
-- luks
 ---
 I recently upgraded to a new PC which has multiple drives that I wanted to encrypt and decrypt these automatically on boot.
 

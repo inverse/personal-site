@@ -1,0 +1,12 @@
+---
+layout: page
+title: Tags
+permalink: /tags/
+---
+
+<div class="post-tags">
+  {% assign tags = site.tags | sort %}
+  {% for tag in tags %}
+    <a class="post-tag" href="{{ site.baseurl }}/tags/{{ tag[0] | slugify }}/">{{ tag[0] }} <small>{{ tag[1].size }}</small></a>
+  {% endfor %}
+</div>

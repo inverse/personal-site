@@ -6,7 +6,7 @@ comments: true
 tags:
 - linux
 - android
-- wireshark
+- traffic-analysis
 ---
 I recently purchased some [Libratone][0] [Zipp Mini speakers][1] that were on offer and wanted a way to control these through [Home Assistant][2].
 
