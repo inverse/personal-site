@@ -14,7 +14,7 @@ layout: default
 <div class="post-tags">
     <h1>Tags</h1>
   {% for tag in page.tags %}
-    <span class="post-tag">{{ tag }}</span>
+    <a class="post-tag" href="{{ site.baseurl }}/tags/{{ tag | slugify }}/">{{ tag }}</a>
   {% endfor %}
 </div>
 {% endif %}
@@ -22,7 +22,7 @@ layout: default
 {% if site.related_posts != empty %}
 <aside class="related">
   <h3>Related posts</h3>
-  <ul class="related-posts">
+  <ul class="post-list">
     {% for post in site.related_posts limit:3 %}
       <li>
         <a href="{{ site.baseurl }}{{ post.url }}">
