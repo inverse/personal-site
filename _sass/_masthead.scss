@@ -1,34 +1,29 @@
 // Masthead
 //
-// Super small header above the content for site name and short description.
-
-@use "variables" as *;
-@use "mixins" as *;
+// Site name and short description above the navigation.
 
 .masthead {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-    @include clearfix;
+  padding: 2rem 0 1rem;
 }
 
 .masthead-title {
-    margin-left: 10px;
-    margin-top: 0;
-    margin-bottom: 0;
-    color: $gray-5;
-    font-size: 200%;
-    float: left;
-    font-weight: 800;
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  color: var(--heading);
 
-    a {
-        color: inherit;
-        display: block;
-    }
+  small {
+    display: block;
+    margin-top: .25rem;
+    font-size: .85rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+}
 
-    small {
-        font-size: 75%;
-        font-weight: 400;
-        color: $gray-4;
-        display: block;
-    }
+.masthead a {
+  text-decoration: none;
 }

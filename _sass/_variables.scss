@@ -1,45 +1,10 @@
-$gray-1: #f9f9f9;
-$gray-2: #ccc;
-$gray-3: #767676;
-$gray-4: #515151;
-$gray-5: #313131;
+$root-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$code-font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-$red: #ac4142;
-$orange: #d28445;
-$yellow: #f4bf75;
-$green: #90a959;
-$cyan: #75b5aa;
-$blue: #268bd2;
-// $blue: #6a9fb5;
-$brown: #8f5536;
-
-
-$root-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
-$root-font-size: 16px;
-$root-line-height: 1.6;
-
-$body-color: #3a3a3a;
-$body-bg: #fff;
-$link-color: $blue;
-$nav-color: #37646f;
-$nav-hover: #16272c;
-
-$border-color: #e5e5e5;
-
+$root-font-size: 17px;
+$large-font-size: 19px;
+$root-line-height: 1.7;
 $large-breakpoint: 38em;
-$large-font-size: 20px;
 
-$code-font-family: Menlo, Monaco, "Courier New", monospace;
-$code-color: #bf616a;
-
-$max-container-width: 42rem;
-
-$post-title: #303030;
-$heading-title: #313131;
-
-$dark-body-color: #fff;
-$dark-body-bg: #191919;
-$dark-nav-color: #2D4263;
-$dark-nav-hover: #080d0e;
-$dark-post-title: #ECDBBA;
-$dark-heading-title: #ECDBBA;
+$max-container-width: 38rem;
+$radius: 8px;

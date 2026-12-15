@@ -1,13 +1,57 @@
-// Body resets
+// Body resets and theme tokens
 //
-// Update the foundational and global aspects of the page.
+// Colours live in CSS custom properties so light/dark only differ here.
 
 @use "variables" as *;
 
+:root {
+  --bg: #fff;
+  --text: #1f2328;
+  --heading: #111418;
+  --muted: #59636e;
+  --border: #d8dee4;
+  --surface: #f6f8fa;
+  --accent: #0969da;
+  --accent-hover: #0550ae;
+
+  --syn-comment: #6e7781;
+  --syn-keyword: #cf222e;
+  --syn-string: #0a3069;
+  --syn-number: #0550ae;
+  --syn-function: #8250df;
+  --syn-class: #953800;
+  --syn-tag: #116329;
+  --syn-inserted-bg: #dafbe1;
+  --syn-deleted-bg: #ffebe9;
+
+  color-scheme: light;
+}
+
+:root.dark-mode {
+  --bg: #0d1117;
+  --text: #d1d7e0;
+  --heading: #f0f3f6;
+  --muted: #9198a1;
+  --border: #30363d;
+  --surface: #161b22;
+  --accent: #58a6ff;
+  --accent-hover: #91cbff;
+
+  --syn-comment: #8b949e;
+  --syn-keyword: #ff7b72;
+  --syn-string: #a5d6ff;
+  --syn-number: #79c0ff;
+  --syn-function: #d2a8ff;
+  --syn-class: #ffa657;
+  --syn-tag: #7ee787;
+  --syn-inserted-bg: #12261e;
+  --syn-deleted-bg: #2d1214;
+
+  color-scheme: dark;
+}
+
 * {
-  -webkit-box-sizing: border-box;
-     -moz-box-sizing: border-box;
-          box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html,
@@ -20,7 +64,6 @@ html {
   font-family: $root-font-family;
   font-size: $root-font-size;
   line-height: $root-line-height;
-  color-scheme: light;
 
   @media (min-width: $large-breakpoint) {
     font-size: $large-font-size;
@@ -28,127 +71,59 @@ html {
 }
 
 body {
-  color: $body-color;
-  background-color: $body-bg;
+  color: var(--text);
+  background-color: var(--bg);
   -webkit-text-size-adjust: 100%;
-      -ms-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-// No `:visited` state is required by default (browsers will use `a`)
-a {
-  color: $link-color;
-  text-decoration: none;
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
 
-  // `:focus` is linked to `:hover` for basic accessibility
-  &:hover,
-  &:focus {
-    text-decoration: underline;
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+
+  &:hover {
+    color: var(--accent-hover);
+    text-decoration-thickness: 2px;
   }
 
-  strong {
-    color: inherit;
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 }
 
 img {
   display: block;
   max-width: 100%;
+  height: auto;
   margin: 0 0 1rem;
-  border-radius: 5px;
+  border-radius: $radius;
 }
 
 table {
-  margin-bottom: 1rem;
+  display: block;
+  overflow-x: auto;
   width: 100%;
+  margin-bottom: 1.25rem;
   font-size: 85%;
-  border: 1px solid #e5e5e5;
   border-collapse: collapse;
 }
 
 td,
 th {
-  padding: .25rem .5rem;
-  border: 1px solid #e5e5e5;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
 }
 
 th {
   text-align: left;
-}
-
-tbody tr:nth-child(odd) td,
-tbody tr:nth-child(odd) th {
-  background-color: #f9f9f9;
-}
-
-html.dark-mode {
-  color-scheme: dark;
-}
-
-html.dark-mode body {
-  background: $dark-body-bg;
-  color: $dark-body-color;
-}
-
-.dark-mode {
-  strong {
-    color: $dark-heading-title;
-  }
-
-  .masthead-title {
-    color: $dark-heading-title;
-
-    small {
-      color: $dark-body-color;
-    }
-  }
-
-  nav {
-    background-color: $dark-nav-color;
-
-    #themeIconMoon {
-      display: none;
-    }
-
-    #themeIconSun {
-      display: inline;
-    }
-
-    a {
-      background-color: rgba(255, 255, 255, 0.08);
-
-      &.active {
-        background-color: rgba(255, 255, 255, 0.18);
-      }
-
-      &:hover,
-      &:focus {
-        background: $dark-nav-hover;
-      }
-    }
-  }
-
-  .post-title a {
-    color: $dark-post-title;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    color: $dark-heading-title;
-  }
-
-  .post-tag {
-    background: #000;
-  }
-
-  code, .highlight {
-    background-color: #000;
-  }
-
-  a.pagination-item:hover {
-    background-color: #000;
-  }
-
-  tbody tr:nth-child(odd) td,
-  tbody tr:nth-child(odd) th {
-    background-color: #000;
-  }
+  background-color: var(--surface);
 }

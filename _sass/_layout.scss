@@ -6,35 +6,62 @@
 
 .container {
   max-width: $max-container-width;
-  padding-left:  1.5rem;
-  padding-right: 1.5rem;
-  margin-left:  auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  margin-left: auto;
   margin-right: auto;
 
   @media (min-width: $large-breakpoint) {
-    padding-left:  2rem;
-    padding-right: 2rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 }
 
 footer {
-  margin-bottom: 2rem;
+  margin: 3rem 0 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
   text-align: center;
- }
+  color: var(--muted);
 
+  a {
+    color: inherit;
+  }
+}
+
+// Contact links on the about page
 .wrapper {
-  display:grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-gap: 10px;
-  grid-auto-rows: minmax(100px, auto);
-  margin: 40px 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .75rem;
+  margin: 1.5rem 0;
+
+  @media (min-width: $large-breakpoint) {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
-.wrapper .item {
-  text-align:center;
-  transition: all .2s ease-in-out;
+.wrapper .item a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  padding: 1rem .5rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: $radius;
+  transition: border-color .15s ease, transform .15s ease;
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
 }
 
-.wrapper .item:hover {
-  transform: scale(1.3);
+@media (prefers-reduced-motion: reduce) {
+  .wrapper .item a { transition: none; &:hover { transform: none; } }
 }
