@@ -94,3 +94,8 @@ curl https://home-assistant.example.com/api/states
 ## Revoking a certificate
 
 If a client's certificate is compromised, go to **SSL/TLS > Client Certificates**, open the certificate and click **Revoke**. Because the WAF rule checks `cf.tls_client_auth.cert_revoked`, requests using it are blocked straight away.
+
+
+## Troubleshooting
+
+If you're testing mTLS in a browser, you may encounter issues with client certificate authentication. Some browsers don't fully support mTLS on HTTP/3. If requests are failing with certificate errors, try disabling HTTP/3 in your browser settings.
