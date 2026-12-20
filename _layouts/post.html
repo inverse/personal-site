@@ -35,4 +35,33 @@ layout: default
 </aside>
 {% endif %}
 
+{% if content contains 'language-mermaid' %}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  (function () {
+    var diagrams = [];
+    document.querySelectorAll('code.language-mermaid').forEach(function (code) {
+      var el = document.createElement('pre');
+      el.className = 'mermaid';
+      diagrams.push({ el: el, source: code.textContent });
+      code.parentNode.replaceWith(el);
+    });
+
+    function render() {
+      var dark = document.documentElement.classList.contains('dark-mode');
+      mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default' });
+      diagrams.forEach(function (d) {
+        d.el.removeAttribute('data-processed');
+        d.el.textContent = d.source;
+      });
+      mermaid.run({ nodes: diagrams.map(function (d) { return d.el; }) });
+    }
+
+    render();
+    // Re-render with the matching theme when dark mode is toggled.
+    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  })();
+</script>
+{% endif %}
+
 {% include comments.html %}
