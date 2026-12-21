@@ -18,7 +18,7 @@ If you expose Home Assistant to the internet, mutual TLS (mTLS) lets you require
 
 ## Why mTLS?
 
-Suppose you're running [haaska](https://github.com/inverse/haaska), an Alexa-to-Home Assistant bridge, on AWS Lambda. Your Home Assistant URL is public, and the only thing protecting it is a long-lived bearer token, which can leak.
+Suppose you're running [haaska-js](https://github.com/inverse/haaska-js), an Alexa-to-Home Assistant bridge, on AWS Lambda. Your Home Assistant URL is public, and the only thing protecting it is a long-lived bearer token, which can leak.
 
 With mTLS, a leaked token on its own isn't enough: an attacker also needs the client certificate. It's like requiring both a key (token) and a keycard (certificate) to enter a building.
 
