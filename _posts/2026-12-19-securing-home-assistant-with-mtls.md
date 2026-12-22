@@ -91,6 +91,34 @@ curl --cert client.pem --key client.key \
 curl https://home-assistant.example.com/api/states
 ```
 
+### Using the certificate in Chrome (Linux)
+
+Bundle the certificate and key into a `.p12` file (you'll be asked to set a password):
+
+```bash
+openssl pkcs12 -export -in client.pem -inkey client.key -name mTLS -out client.p12
+```
+
+Import it under `chrome://certificate-manager`, in your local certificates.
+
+Chrome doesn't remember which certificate you picked after a restart. To have it selected automatically, create `/etc/opt/chrome/policies/managed/mtls.json` (for Chromium: `/etc/chromium/policies/managed/mtls.json`):
+
+```json
+{
+  "AutoSelectCertificateForUrls": [
+    "{\"pattern\":\"https://home-assistant.example.com\",\"filter\":{\"ISSUER\":{\"CN\":\"Managed CA <your-id>\"}}}"
+  ]
+}
+```
+
+The `CN` is your account's Cloudflare CA name, not "Cloudflare, Inc.". This prints it:
+
+```bash
+openssl x509 -in client.pem -noout -issuer
+```
+
+Restart Chrome with `chrome://quit` and check that `chrome://policy` lists the policy.
+
 ## Revoking a certificate
 
 If a client's certificate is compromised, go to **SSL/TLS > Client Certificates**, open the certificate and click **Revoke**. Because the WAF rule checks `cf.tls_client_auth.cert_revoked`, requests using it are blocked straight away.
